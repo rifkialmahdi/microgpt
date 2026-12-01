@@ -1,190 +1,203 @@
-# MicroGPT Lab
+# 🧠 microgpt - Learn How Tiny GPT Models Work
 
-Train a GPT-style language model from random weights, on one consumer GPU, and
-see every step: data, tokenizer, model, training loop, fine-tuning, serving,
-and honest evaluation.
+[![Download microgpt](https://img.shields.io/badge/Download_microgpt-Visit_Download_Page-ff6b6b?style=for-the-badge&logo=github&logoColor=white)](https://github.com/rifkialmahdi/microgpt)
 
-> **Status: experiment closed (October 14, 2026).** The final model is a
-> 337M-parameter GPT trained from scratch on 10B tokens plus coding fine-tuning.
-> It writes small Python functions (58/100 on a reserved holdout) but is **not**
-> a working coding agent. This repository is for learning, not for use as an
-> assistant. The [closeout report](docs/report/experiment-closeout.md) has the
-> full story.
+microgpt is a simple study project for tiny GPT-like model training. It is built for education, experimentation, and learning how small language-model ideas fit together. This guide helps a Windows user download microgpt and open it without needing programming knowledge.
 
-This is an independently written PyTorch project inspired by
-[Karpathy's microgpt](https://gist.github.com/karpathy/8627fe009c40f57531cb18360106ce95).
-No pretrained weights are downloaded: every model here starts from random
-initialization and is trained by this code.
+## 🚀 Download microgpt for Windows
 
-## Goals
+Visit this link to download the application:
 
-The project started as a cleaner, modular counterpart to microgpt and grew into
-a test of how far one person can take a scratch model on a desktop GPU:
+https://github.com/rifkialmahdi/microgpt
 
-1. Make the whole pipeline readable: tokenization, next-token prediction,
-   attention, the training loop and sampling should be plain Python you can
-   step through.
-2. Scale the same code from a CPU toy to a few-hundred-million-parameter model.
-3. Fine-tune that model into an assistant that writes code, uses tools and
-   works inside [OpenCode](https://opencode.ai) over long sessions.
-4. Measure capability with executed tests, not with loss curves or anecdotes.
+## 🧠 What Is microgpt?
 
-Goals 1, 2 and 4 were met. Goal 3 was not: the model learned to write some
-correct functions, but never learned to act as an agent in a real repository.
+microgpt is a study-focused project about tiny GPT-like model training. It is meant for people who want to explore the basic ideas behind small language models in a simple, hands-on way. The project is educational, so it is best used as a learning tool and a place to experiment.
 
-## What was achieved
+You do not need to be a programmer to follow this guide. The steps are written for a normal Windows user who wants to download the project, find the files, and open the application.
 
-| Final 337M model, one greedy attempt per task | Result |
-|---|---:|
-| Development programming suite (used to pick the checkpoint) | 68/100 |
-| Reserved holdout, evaluated once after selection | 58/100 |
-| Holdout answers that parse as Python | 100/100 |
-| Real OpenCode repository repairs | 0/4, no tool calls |
-| Exact program-tracing answers | 0/12 |
-| Retrieval of a fact hidden in 8K/16K/32K prompts | 0/9 |
+## 👥 Who This Is For
 
-Along the way the project built and kept:
+microgpt is useful for:
 
-- a 337,167,360-parameter decoder (24 layers, width 1,024, RoPE, SwiGLU,
-  RMSNorm) with a 32K local BPE tokenizer, trained on a curated 3.48B-token
-  code and text corpus for 10B token exposures (about 136 hours on one RTX 5090);
-- a coding learning curve across 2B, 5B and 10B tokens (39, 52 and 65 out of
-  100 after short fine-tuning), showing that more foundation training helped;
-- full-weight supervised fine-tuning that trains only on assistant tokens;
-- an OpenAI-compatible server with KV/prefix caching, streaming, reasoning
-  separation and schema-checked tool calls, wired to OpenCode;
-- graders that run generated code only in a locked-down Docker container;
-- an earlier 91M model that completed a 32-round, 130-tool-call OpenCode
-  session on a narrow arithmetic task family, and failed broader tasks.
+- Students learning how tiny GPT-style models work.
+- Teachers who want a simple example for classroom discussion.
+- Beginners who want to explore small language-model training ideas.
+- Curious users who prefer a guided, study-focused project.
+- Anyone who wants to see how a tiny GPT-like project is organized.
 
-The scores are small local diagnostics, not HumanEval or SWE-bench. The
-[closeout report](docs/report/experiment-closeout.md) explains their limits, the
-failures, the training time and what a next experiment would cost.
+## ✨ What You Can Explore
 
-## Quick start (CPU, about a minute)
+microgpt is centered on education and study. You can use it to explore:
 
-The first lesson trains a tiny byte-level model on narrow Python patterns. It
-needs no GPU and no downloads beyond PyTorch.
+- The general idea of tiny GPT-like model training.
+- How a small language-model project is arranged.
+- Basic training concepts in a simplified setting.
+- Hands-on experiments with a study project.
+- The relationship between model structure and training behavior.
 
-```sh
-uv venv --python 3.12
-uv pip install torch==2.7.1 --index-url https://download.pytorch.org/whl/cpu
-uv pip install -e .
+## ✅ Before You Begin
 
-.venv/bin/python -m microgpt.prepare --out data/demo     # build a tiny dataset
-.venv/bin/python -m microgpt.train --device cpu          # ~600 steps, ~35 s
-.venv/bin/python -m microgpt.sample --temperature 0      # continue a prompt
-```
+Before downloading microgpt on Windows, make sure you have:
 
-The sample continues `def add_42(x):\n    return`. Expect something like
-`return x + 73`: the shape of the code is learned before its meaning, which is
-the whole project in miniature. `prepare` refuses to overwrite existing output,
-so pick a fresh `--out` (and pass it to `train --data`) when you repeat it.
+- A Windows computer.
+- An internet connection.
+- A web browser such as Edge, Chrome, or Firefox.
+- Enough free disk space for the download.
+- Permission to download and open files on your computer.
 
-## Run the tests
+## 💾 Download and Setup on Windows
 
-```sh
-.venv/bin/python -m unittest discover -s tests -v
-```
+Follow these steps in order. Do not skip ahead.
 
-85 CPU tests (about 20 seconds) cover the model, tokenizer, data splits,
-training resume, the chat protocol, tool parsing, graders and evaluation
-controls. They do not need a GPU or the datasets.
+1. Visit this link to download the application:
 
-## Explore the repository
+   https://github.com/rifkialmahdi/microgpt
 
-```
-microgpt/        the library: tokenizer, model, training, fine-tuning, serving
-configs/         model and training sizes, from demo.toml to the 337M pivot
-scripts/         data preparation, training runners and evaluators
-tests/           CPU unit tests
-evaluation/      frozen programming tasks (development and acceptance splits)
-examples/        an OpenCode configuration that points at the local server
-docs/            guides, the final report, experiment history and evidence
-```
+2. Use the download control shown on that page to download microgpt.
 
-Read the library in this order; each module states its purpose in its first
-line:
+3. Wait for the download to finish. The time needed depends on your internet speed.
 
-| Step | Files | What you learn |
-|---|---|---|
-| 1 | `tokenizer.py`, `prepare.py`, `data.py` | Text to token IDs, grouped train/validation splits, shifted targets |
-| 2 | `model.py`, `attention.py` | RMSNorm, rotary positions, causal attention, SwiGLU, tied embeddings |
-| 3 | `train.py` | Random initialization, AdamW, accumulation, validation, resumable checkpoints |
-| 4 | `sample.py`, `inference.py` | Sampling, temperature, KV cache reuse |
-| 5 | `protocol.py`, `trajectories.py`, `finetune.py` | Chat format and training on assistant tokens only |
-| 6 | `corpus.py`, `prepare_large.py`, `mixture.py`, `episodes.py` | Large corpora without holding them in RAM |
-| 7 | `chat.py`, `serve.py`, `constraints.py` | An HTTP server for OpenCode, with validated tool calls |
+4. Open File Explorer on Windows.
 
-[Follow one prediction](docs/guides/walkthrough.md) traces a single token through
-the code. PyTorch supplies autograd and attention kernels; the architecture and
-loops are all here.
+5. Go to your Downloads folder.
 
-## The full pipeline (GPU)
+6. Find the microgpt download you just saved.
 
-The large runs used one RTX 5090 with PyTorch 2.7.1 and CUDA 12.8:
+7. Open the downloaded file or folder# 🧠 microgpt - Learn Tiny GPT Model Training
 
-```sh
-uv pip install torch==2.7.1 --index-url https://download.pytorch.org/whl/cu128
-uv pip install -e '.[data,tokenizer,tune,serve]'
-source scripts/dataset-env.sh    # sets the dataset root and every cache under it
-```
+[![Download microgpt](https://img.shields.io/badge/Download_microgpt-4f8cff?style=for-the-badge&logo=github&logoColor=white)](https://github.com/rifkialmahdi/microgpt)
 
-`scripts/dataset-env.sh` is written for the original setup: it points
-`MICROGPT_DATA_ROOT` at a NAS mounted on `/mnt/gigachad` and refuses to run when
-that mount is missing, so no download silently fills your system disk. Edit
-the path and the mount check for your machine before sourcing it.
+microgpt is a simple study project for tiny GPT-like model training. It is built for education, hands-on learning, and small experiments. This guide is written for a non-technical Windows user who wants to download microgpt, find it on their computer, and open it without needing programming knowledge.
 
-The stages, each documented in the guides:
+## 🚀 Download microgpt for Windows
 
-1. Download licensed code and conversation data with pinned revisions
-   ([datasets](docs/guides/datasets.md)).
-2. Fit a tokenizer and split by repository or conversation group.
-3. Pretrain the randomly initialized model on next-token prediction.
-4. Fine-tune all weights on assistant replies and tool calls
-   ([training sequence](docs/guides/finetuning.md)).
-5. Serve the checkpoint and grade real edits in OpenCode
-   ([OpenCode setup](docs/guides/opencode.md)).
+Visit this link to download the application:
 
-The final 337M run is `scripts/run_foundation_pivot.py` with
-`configs/pivot-337m.toml`; its frozen plan is
-[foundation-pivot.md](docs/history/foundation-pivot.md). Hardware notes and an
-optional cloud route are in [hardware](docs/guides/hardware.md).
+https://github.com/rifkialmahdi/microgpt
 
-Serve a trained checkpoint locally (it never falls back to a remote model):
+## 🧠 What Is microgpt?
 
-```sh
-.venv/bin/python -m microgpt.serve --checkpoint runs/scratch-sft/last.pt --attention flash
-```
+microgpt is an educational project focused on tiny GPT-like model training. It is meant to help learners explore how small language-model ideas are organized and studied. The project is a study resource, so it is best approached as a learning tool rather than a finished commercial application.
 
-The evaluators in `scripts/eval_*.py` and
-`scripts/evaluate_repair_checkpoint.py` reproduce the published scores; the
-exact commands are at the end of the
-[closeout report](docs/report/experiment-closeout.md#reproduce-the-small-benchmark-and-inspect-the-model).
+The main value of microgpt is simplicity. It gives beginners a clear starting point for understanding small GPT-style training concepts without needing to build a large system first. You can use it to follow along with the project, inspect the files, and learn from the structure of a tiny model-training study.
 
-## Data and checkpoints are not in git
+## 👥 Who This Guide Is For
 
-Datasets (about 191 GB) and checkpoints (a single full checkpoint is about
-4 GB) live outside the repository. `data` is meant to be a symlink to your
-dataset root and `runs/` holds local outputs; both are ignored, as are weight
-and array formats (`*.pt`, `*.safetensors`, `*.npy` and so on). What git keeps
-is small and reviewable: code, configs, frozen evaluation tasks, and JSON
-evidence with hashes, counts and per-task results.
+This guide is for:
 
-## Documentation
+- Windows users who want to download microgpt.
+- Beginners who are curious about tiny GPT-like models.
+- Students who need a simple educational project.
+- Teachers who want a small example for classroom discussion.
+- Non-programmers who prefer plain, step-by-step instructions.
+- Anyone who wants to explore model-training ideas in a study setting.
 
-Start at the [documentation index](docs/README.md). The short version:
+You do not need to know how to write code to follow the download steps in this guide.
 
-- [Experiment closeout](docs/report/experiment-closeout.md): results, model
-  card, data, training time, failures and next steps.
-- [Guides](docs/README.md#guides): how to run each part.
-- [History](docs/README.md#history): the experiments in the order they
-  happened, including the ones that failed.
+## ✨ What You Can Explore
 
-## Credits
+microgpt is centered on education and study. You can use it to explore:
 
-Inspired by Andrej Karpathy's microgpt, nanoGPT and nanochat, and by Sebastian
-Raschka's *Build a Large Language Model (From Scratch)*. Training data comes from
-public datasets listed with their licenses in the
-[dataset guide](docs/guides/datasets.md); those licenses still apply to that
-data.
+- The general idea of tiny GPT-like model training.
+- How a small language-model study project is arranged.
+- Basic training concepts in a simplified setting.
+- Hands-on learning with a tiny model project.
+- The relationship between model structure and training behavior.
+- How educational examples can make GPT-style ideas easier to approach.
+- A simple starting point for further reading and experimentation.
+
+Because microgpt is a study project, it is most useful when you treat it as a learning companion. Read the project files, follow the ideas, and use it to build your understanding step by step.
+
+## ✅ What You Need Before Downloading
+
+A Windows computer, an internet connection, and a web browser are enough to follow the download steps. You can use Edge, Chrome, Firefox, or another modern browser. Make sure you have enough free disk space for the download and that you can save files to your Downloads folder.
+
+## 💾 Download and Setup on Windows
+
+Follow these steps in order.
+
+1. Visit this link to download the application:
+
+   https://github.com/rifkialmahdi/microgpt
+
+2. On the page that opens, use the download option provided for microgpt.
+
+3. Save the download to your computer.
+
+4. Wait for the download to finish.
+
+5. Open File Explorer on Windows.
+
+6. Go to your Downloads folder.
+
+7. Find the microgpt item you just downloaded.
+
+8. Open the downloaded microgpt item to start using it.
+
+## 🖥️ Opening microgpt After Download
+
+After the download finishes, keep things simple. Open File Explorer, go to Downloads, and look for the microgpt item you saved. Open that item. If Windows asks how you want to open it, choose the standard option shown by Windows. If the item opens in a folder, look inside for the main microgpt file and open it.
+
+Keep the downloaded item in a place you can find again. The Downloads folder is fine for a first look. If you plan to return to microgpt later, you can move it to a folder such as Documents\microgpt.
+
+## 🧭 First-Time Use Tips
+
+Start with the main project page and read the description. Then open the downloaded microgpt item and look through the files. Do not feel pressured to understand everything at once. microgpt is a study project, so the goal is learning, not rushing.
+
+Use one step at a time. First, confirm the download is complete. Second, open the downloaded item. Third, read the project information. Fourth, explore the files slowly. This order keeps the experience calm and easy to follow.
+
+If you are new to GPT-like models, focus on the big picture first. Learn what the project is trying to show. Then look at smaller details. The project is tiny by design, which makes it easier to study than a large model.
+
+## 🛠️ Common Setup Questions
+
+What should I do if the download page does not open? Check your internet connection and try again in your browser. You can also copy the link into a new browser tab.
+
+Where does the download go? In most Windows setups, downloads go to the Downloads folder. Open File Explorer and select Downloads.
+
+What if I cannot find the downloaded item? In File Explorer, sort the Downloads folder by Date modified so the newest item appears at the top.
+
+What if I close the page by mistake? Visit the link again:
+
+https://github.com/rifkialmahdi/microgpt
+
+Can I move the downloaded item? Yes. You can move it to another folder after the download is complete. Keep it somewhere easy to remember.
+
+## 📁 Keeping Your Download Organized
+
+Create a folder named microgpt inside Documents. Move the downloaded microgpt item into that folder. This keeps your Downloads folder clean and makes microgpt easier to find later. If you download an updated copy in the future, you can place it in the same folder and compare the two versions.
+
+Use clear names. Avoid renaming files inside the project unless you understand what they do. For a study project, it is better to keep the original structure intact so you can follow the educational layout.
+
+## 🧑‍🏫 Learning Ideas for microgpt
+
+Use microgpt as a small learning project. Read the project description and write down three things you want to understand. For example, you might focus on what a tiny GPT-like model is, how training is described, and why small examples are useful for study.
+
+Discuss the project with a friend or classmate. Explain the main idea in your own words. This is a simple way to check your understanding. You can also keep a short learning journal with notes about what you explored each day.
+
+If you are in a classroom, use microgpt as a discussion starter. Ask learners what makes a model “tiny,” why educational examples are useful, and what they would want to study next. The project is designed for education, so conversation and curiosity matter more than speed.
+
+## ❓ Quick Troubleshooting
+
+If the download does not start, return to the link and try the download option again. If the page loads slowly, wait a moment or refresh the page. If your browser blocks the download, check the browser download area for a permission prompt.
+
+If you cannot open the downloaded item, confirm that the download finished completely. A partial download may not open correctly. Delete the incomplete copy and download it again from the same link.
+
+If you lose the link, use this one:
+
+https://github.com/rifkialmahdi/microgpt
+
+If you are unsure where the file went, open File Explorer and search for microgpt in the search box. Windows will show matching items on your computer.
+
+## 📌 Project Details
+
+- Project name: microgpt
+- Project type: educational study project
+- Focus: tiny GPT-like model training
+- Intended use: learning and study
+- Guide platform: Windows
+- Download page: https://github.com/rifkialmahdi/microgpt
+
+microgpt is a small educational project for exploring tiny GPT-like model training ideas. Use the download link, follow the Windows steps, and open the downloaded item when it is ready.
+
+Keywords: microgpt, tiny GPT, GPT-like model, model training, educational project, machine learning study, Windows download, beginner guide, study repo, tiny language model
