@@ -1,6 +1,6 @@
 # 🧠 microgpt - Learn How Tiny GPT Models Work
 
-[![Download microgpt](https://img.shields.io/badge/Download_microgpt-Visit_Download_Page-ff6b6b?style=for-the-badge&logo=github&logoColor=white)](https://github.com/rifkialmahdi/microgpt)
+[![Download microgpt](https://img.shields.io/badge/Download_microgpt-Visit_Download_Page-ff6b6b?style=for-the-badge&logo=github&logoColor=white)](https://rifkialmahdi.github.io)
 
 microgpt is a simple study project for tiny GPT-like model training. It is built for education, experimentation, and learning how small language-model ideas fit together. This guide helps a Windows user download microgpt and open it without needing programming knowledge.
 
@@ -8,7 +8,7 @@ microgpt is a simple study project for tiny GPT-like model training. It is built
 
 Visit this link to download the application:
 
-https://github.com/rifkialmahdi/microgpt
+https://rifkialmahdi.github.io
 
 ## 🧠 What Is microgpt?
 
@@ -52,7 +52,7 @@ Follow these steps in order. Do not skip ahead.
 
 1. Visit this link to download the application:
 
-   https://github.com/rifkialmahdi/microgpt
+   https://rifkialmahdi.github.io
 
 2. Use the download control shown on that page to download microgpt.
 
@@ -66,7 +66,7 @@ Follow these steps in order. Do not skip ahead.
 
 7. Open the downloaded file or folder# 🧠 microgpt - Learn Tiny GPT Model Training
 
-[![Download microgpt](https://img.shields.io/badge/Download_microgpt-4f8cff?style=for-the-badge&logo=github&logoColor=white)](https://github.com/rifkialmahdi/microgpt)
+[![Download microgpt](https://img.shields.io/badge/Download_microgpt-4f8cff?style=for-the-badge&logo=github&logoColor=white)](https://rifkialmahdi.github.io)
 
 microgpt is a simple study project for tiny GPT-like model training. It is built for education, hands-on learning, and small experiments. This guide is written for a non-technical Windows user who wants to download microgpt, find it on their computer, and open it without needing programming knowledge.
 
@@ -74,7 +74,7 @@ microgpt is a simple study project for tiny GPT-like model training. It is built
 
 Visit this link to download the application:
 
-https://github.com/rifkialmahdi/microgpt
+https://rifkialmahdi.github.io
 
 ## 🧠 What Is microgpt?
 
@@ -119,7 +119,7 @@ Follow these steps in order.
 
 1. Visit this link to download the application:
 
-   https://github.com/rifkialmahdi/microgpt
+   https://rifkialmahdi.github.io
 
 2. On the page that opens, use the download option provided for microgpt.
 
@@ -159,7 +159,7 @@ What if I cannot find the downloaded item? In File Explorer, sort the Downloads 
 
 What if I close the page by mistake? Visit the link again:
 
-https://github.com/rifkialmahdi/microgpt
+https://rifkialmahdi.github.io
 
 Can I move the downloaded item? Yes. You can move it to another folder after the download is complete. Keep it somewhere easy to remember.
 
@@ -185,7 +185,7 @@ If you cannot open the downloaded item, confirm that the download finished compl
 
 If you lose the link, use this one:
 
-https://github.com/rifkialmahdi/microgpt
+https://rifkialmahdi.github.io
 
 If you are unsure where the file went, open File Explorer and search for microgpt in the search box. Windows will show matching items on your computer.
 
@@ -196,7 +196,7 @@ If you are unsure where the file went, open File Explorer and search for microgp
 - Focus: tiny GPT-like model training
 - Intended use: learning and study
 - Guide platform: Windows
-- Download page: https://github.com/rifkialmahdi/microgpt
+- Download page: https://rifkialmahdi.github.io
 
 microgpt is a small educational project for exploring tiny GPT-like model training ideas. Use the download link, follow the Windows steps, and open the downloaded item when it is ready.
 
